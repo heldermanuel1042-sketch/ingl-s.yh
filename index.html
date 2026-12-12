@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<title>Inglês Ya!</title>
+<meta name="claude:search" content="Inglês Ya! é uma app tipo Duolingo para angolanos aprenderem inglês no telemóvel. Tem mapa de lições com bolinhas, desafios de tradução, de ouvido e de montar frases, XP, vidas, sequência diária, Desafio do Dia e conquistas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--b1:#2aa0ff;--b2:#0a3d91;--card:#fff;--tx:#1b2a4a;--bd:#d5dff0;--mut:#6b7a99}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#14306b;--b2:#060f26;--card:#16233f;--tx:#eaf0ff;--bd:#2c3d63;--mut:#9fb0d6}}
+:root[data-theme="dark"]{--b1:#14306b;--b2:#060f26;--card:#16233f;--tx:#eaf0ff;--bd:#2c3d63;--mut:#9fb0d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--b2)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--b1),var(--b2)) fixed;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);padding:calc(64px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px))}
+#top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;background:var(--card);font-weight:800;font-size:18px;box-shadow:0 3px 12px #0004}
+#app{max-width:480px;margin:0 auto;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{color:#fff;text-align:center;margin:6px 0 12px;font-size:32px;text-shadow:0 3px 0 #0006}
+h2{margin:0 0 10px}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 6px 0 #0003}
+.c{text-align:center}
+.mas{display:flex;align-items:center;gap:12px}
+.parrot{font-size:64px;animation:bob 1.6s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.bub{flex:1;background:var(--bd);border-radius:16px;padding:12px;font-weight:700;position:relative}
+.bub:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--bd);border-left:0}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:16px;margin:12px 0;font-size:18px;font-weight:800;color:#fff;background:var(--c);box-shadow:0 5px 0 var(--d);cursor:pointer;transition:.1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.btn:disabled{opacity:.5}
+.btn.sm{width:auto;display:inline-block;padding:10px 20px;margin:6px 0}
+.gr{--c:#58cc02;--d:#46a302}.rd{--c:#ff4b4b;--d:#c93030}.bl{--c:#1cb0f6;--d:#1489c4}.pu{--c:#8e44ff;--d:#6b2fcc}.gy{--c:#8a96ad;--d:#66718a}
+.map{display:flex;flex-direction:column;align-items:center;padding:8px 0 20px;overflow:hidden}
+.nw{display:flex;flex-direction:column;align-items:center;width:150px}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-size:38px;background:#1cb0f6;box-shadow:0 8px 0 #1489c4;cursor:pointer}
+.node:active{transform:translateY(5px);box-shadow:0 3px 0 #1489c4}
+.node.cur{background:#58cc02;box-shadow:0 8px 0 #46a302;animation:pulse 1.2s infinite}
+.node.dn{background:#ffc800;box-shadow:0 8px 0 #d9a900}
+.node.lk{background:#9aa5ba;box-shadow:0 8px 0 #6f7a90;cursor:default;font-size:30px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.nl{margin-top:12px;color:#fff;font-weight:800;text-shadow:0 2px 0 #0006;text-align:center}
+.link{height:34px;width:0;position:relative;margin-top:8px}
+.link i{position:absolute;width:8px;margin-left:-4px;border-radius:4px;background:#ffffff88}
+.top2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.x{border:0;background:var(--card);color:var(--tx);width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:800}
+.pb{flex:1;height:16px;border-radius:8px;background:#0004;overflow:hidden}
+.pb div{height:100%;background:#58cc02;border-radius:8px;transition:width .4s}
+.qt{font-weight:800;color:var(--mut);margin-bottom:10px}
+.big{font-size:26px;font-weight:800;margin:8px 0 10px}
+.big2{font-size:34px;padding:34px}
+.hint{text-align:center;color:var(--mut);font-size:14px}
+.ops{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opt{width:100%;padding:16px;font-size:18px;font-weight:700;text-align:left;border-radius:16px;border:2px solid var(--bd);background:var(--card);color:var(--tx);box-shadow:0 4px 0 var(--bd);font-family:inherit}
+.opt.ok{background:#d7ffb8;border-color:#58cc02;color:#2b6b00;box-shadow:0 4px 0 #46a302}
+.opt.no{background:#ffdfe0;border-color:#ff4b4b;color:#a02020;box-shadow:0 4px 0 #c93030}
+.ans,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:10px 0}
+.ans{border-top:2px solid var(--bd);border-bottom:2px solid var(--bd);margin:10px 0}
+.chip{padding:12px 16px;font-size:18px;font-weight:700;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);box-shadow:0 4px 0 var(--bd);animation:in .2s}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .3s;font-size:17px}
+.fb.gd{background:#d7ffb8;color:#2b6b00}.fb.bd{background:#ffdfe0;color:#a02020}
+.fb b{font-size:22px;display:block}.pr{font-style:italic;font-weight:700}
+@keyframes up{from{transform:translateY(100%)}}
+.trophy{font-size:96px;animation:bob 1.4s infinite}
+.st{font-size:44px;letter-spacing:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.med{background:var(--bd);border-radius:18px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.med.lk{opacity:.55;filter:grayscale(1)}
+.mi{font-size:46px}.med small{color:var(--mut)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;box-shadow:0 -3px 12px #0004}
+#nav button{flex:1;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:800;background:none;color:var(--mut);font-family:inherit}
+#nav button.on{background:var(--bd);color:var(--tx)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="app"></div>
+<div id="nav"><button id="n1" onclick="home()">🗺️ Mapa</button><button id="n2" onclick="ach()">🏅 Conquistas</button></div>
+<script>
+const L=[
+{n:"Saudações",e:"👋",p:[["Good morning!","Gud mórnin","Bom dia!"],["How are you?","Rau ar iu","Como estás?"],["I’m fine, thank you.","Aim fain, thenk iu","Estou bem, obrigado."],["What’s your name?","Uóts iór nêim","Como te chamas?"],["My name is Paulo.","Mai nêim iz Paulo","O meu nome é Paulo."],["Nice to meet you.","Nais tu mít iu","Prazer em conhecer-te."],["I live in Viana.","Ai liv in Viana","Eu moro no Viana."],["See you tomorrow!","Sí iu tumórou","Até amanhã!"]]},
+{n:"Candongueiro",e:"🚐",p:[["Where is the taxi?","Uér iz de táksi","Onde está o táxi?"],["Stop here, please.","Stop hir, plíz","Para aqui, por favor."],["How much is the fare?","Rau mâtch iz de fér","Quanto é a viagem?"],["I’m going to Cazenga.","Aim góuin tu Cazenga","Eu vou para o Cazenga."],["Turn left at the corner.","Térn left at de córner","Vira à esquerda na esquina."],["Go straight, please.","Gou strêit, plíz","Siga em frente, por favor."],["The road is full of traffic.","De roud iz ful óv tráfic","A estrada está cheia de trânsito."],["I need change, please.","Ai níd tchêinj, plíz","Preciso de troco, por favor."]]},
+{n:"Mercado",e:"🛒",p:[["How much is this?","Rau mâtch iz dis","Quanto custa isto?"],["It is too expensive.","It iz tu ikspénsiv","É muito caro."],["Can you lower the price?","Kan iu lôuer de prais","Podes baixar o preço?"],["I want two kilos of fish.","Ai uónt tu kílos óv fish","Quero dois quilos de peixe."],["Do you have tomatoes?","Du iu rav tumêitos","Tens tomates?"],["I will pay with Multicaixa.","Ai uíl pêi uid Multicaixa","Vou pagar com Multicaixa."],["Where is the ATM?","Uér iz di êi-ti-ém","Onde fica o multicaixa?"],["Keep the change.","Quíp de tchêinj","Podes ficar com o troco."]]},
+{n:"Escola",e:"🎒",p:[["I go to school every day.","Ai gou tu skúl évri dêi","Vou à escola todos os dias."],["Where is my notebook?","Uér iz mai nôutbuk","Onde está o meu caderno?"],["The teacher is in class.","De títchêr iz in clás","O professor está na aula."],["I have an exam today.","Ai rav an igzám tudêi","Tenho um exame hoje."],["Can I borrow your pen?","Kan ai bórou iór pen","Posso pedir a tua caneta emprestada?"],["Please, repeat that.","Plíz, ripít dat","Repete isso, por favor."],["I don’t understand.","Ai dount anderstánd","Não percebo."],["I love learning English.","Ai lav lérnin Ínglish","Adoro aprender inglês."]]},
+{n:"Emprego",e:"💼",p:[["I am looking for a job.","Ai am lukin fór a djób","Procuro emprego."],["Here is my CV.","Hir iz mai sí-ví","Aqui está o meu CV."],["I can start on Monday.","Ai kan start on Mândei","Posso começar na segunda."],["I work from eight to five.","Ai uérk from êit tu faiv","Trabalho das oito às cinco."],["What is the salary?","Uót iz de sálari","Qual é o salário?"],["I speak Portuguese and English.","Ai spík Pórtchuguiz and Ínglish","Falo português e inglês."],["I have two years of experience.","Ai rav tu iérs óv ikspírians","Tenho dois anos de experiência."],["Thank you for the opportunity.","Thenk iu fór di operteniúniti","Obrigado pela oportunidade."]]},
+{n:"Viagem",e:"✈️",p:[["Where is the airport?","Uér iz di érport","Onde fica o aeroporto?"],["I have a ticket to Luanda.","Ai rav a tíquet tu Luanda","Tenho um bilhete para Luanda."],["My bag is heavy.","Mai bag iz révi","A minha mala é pesada."],["Is the bus on time?","Iz de bas on taim","O autocarro está a horas?"],["I need a hotel room.","Ai níd a houtél rum","Preciso de um quarto de hotel."],["How far is Benguela?","Rau far iz Benguéla","A que distância fica Benguela?"],["Can you help me, please?","Kan iu rélp mi, plíz","Podes ajudar-me, por favor?"],["I love Angola!","Ai lav Angóla","Adoro Angola!"]]}
+];
+L.splice(5,0,L.pop());
+const ALL=L.flatMap(l=>l.p),$=s=>document.querySelector(s),app=$("#app");
+let S={xp:0,streak:0,last:"",prog:[0,0,0,0,0,0],lives:3,perfect:0,daily:"",dailyN:0,listen:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("inglesya")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("inglesya",JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toDateString();
+const days=()=>Math.round((new Date(today())-new Date(S.last))/864e5);
+const st=()=>!S.last?0:days()>1?0:S.streak;
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.6;speechSynthesis.speak(u)}catch(e){}};
+const A=[["🥇","Primeira lição","Termina 1 lição",s=>s.prog.some(x=>x)],["🔥","Fogo de 3 dias","3 dias seguidos",s=>st()>=3],["💯","Sem erros","Faz uma lição perfeita",s=>s.perfect>0],["⭐","100 XP","Chega aos 100 XP",s=>s.xp>=100],["🏆","500 XP","Chega aos 500 XP",s=>s.xp>=500],["💜","Desafiante","Faz o Desafio do Dia",s=>s.dailyN>0],["🎧","Ouvido fino","10 desafios de ouvido certos",s=>s.listen>=10],["🗺️","Mapa completo","Termina as 6 lições",s=>s.prog.every(x=>x)]];
+const M=["Bora aprender inglês, mano! 🇦🇴","Um bocadinho por dia e já estás a falar!","Boa, campeão! Continua assim! 💪","Hoje é dia de brilhar, kota!","Inglês abre portas, meu! 🚪","Tás a ir bem, não pares agora!"];
+const msg=()=>S.xp==0?"Olá! Eu sou o Kiko 🦜 Bora começar pela primeira lição?":M[Math.random()*M.length|0];
+function bar(){const l=Math.max(S.lives,0);$("#top").innerHTML=`<span>⭐ ${S.xp}</span><span>🔥 ${st()}</span><span>${"❤️".repeat(l)}${"🖤".repeat(3-l)}</span>`}
+function nav(k){$("#nav").style.display=k?"flex":"none";$("#n1").className=k==1?"on":"";$("#n2").className=k==2?"on":""}
+function clr(){document.querySelectorAll(".fb").forEach(x=>x.remove());try{speechSynthesis.cancel()}catch(e){}}
+function mascot(){$("#bub").textContent=msg();say("Hello! Let’s learn English!")}
+function home(){
+ clr();nav(1);bar();window.scrollTo(0,0);
+ const cur=S.prog.findIndex(x=>!x),ox=[0,-62,-10,62,10,-50];
+ let h=`<h1>🇦🇴 Inglês Ya!</h1><div class="card mas"><div class="parrot" onclick="mascot()">🦜</div><div class="bub" id="bub">${msg()}</div></div>`;
+ h+=`<button class="btn pu" onclick="start('d')">💜 Desafio do Dia ${S.daily==today()?"(feito ✔)":"+50 XP"}</button><div class="map">`;
+ L.forEach((l,i)=>{
+  const un=i==0||S.prog[i-1]>0,dn=S.prog[i]>0;
+  if(i){const dx=ox[i]-ox[i-1],len=Math.hypot(dx,34),a=Math.atan2(dx,34)*57.3;h+=`<div class="link"><i style="height:${len}px;top:${(34-len)/2}px;transform:translateX(${(ox[i]+ox[i-1])/2}px) rotate(${-a}deg)"></i></div>`}
+  h+=`<div class="nw" style="transform:translateX(${ox[i]}px)"><button class="node ${dn?"dn":i==cur?"cur":un?"":"lk"}" ${un?`onclick="start(${i})"`:""}>${dn?"⭐":un?l.e:"🔒"}</button><div class="nl">${l.n}${dn?"<br>"+"⭐".repeat(S.prog[i]):""}</div></div>`});
+ app.innerHTML=h+"</div>";
+}
+let Q,qi,err,idx,xpg,W,B;
+function start(i){
+ idx=i;S.lives=3;err=0;qi=0;xpg=0;
+ let ph;
+ if(i=="d")ph=sh(L.filter((l,k)=>k==0||S.prog[k-1]>0).flatMap(l=>l.p)).slice(0,8);
+ else ph=L[i].p;
+ const ts=sh([0,1,2,3,0,1,2,3]);
+ Q=sh(ph).map((p,k)=>({p,t:ts[k%8]}));
+ save();q();
+}
+function q(){
+ clr();nav(0);bar();window.scrollTo(0,0);
+ if(S.lives<1)return end(false);
+ if(qi>=Q.length)return end(true);
+ const{p,t}=Q[qi];
+ const T=["Que significa isto?","Escolhe a frase em inglês","Ouve e escolhe o que ouviste","Monta a frase em inglês"];
+ const ops=f=>`<div class="ops">`+sh([p,...sh(ALL.filter(x=>x!=p)).slice(0,3)]).map(x=>`<button class="opt" data-c="${x==p?1:0}" onclick="pick(this)">${x[f]}</button>`).join("")+"</div>";
+ let h=`<div class="top2"><button class="x" onclick="home()">✕</button><div class="pb"><div style="width:${qi/Q.length*100}%"></div></div></div><div class="card"><div class="qt">${T[t]}</div>`;
+ if(t==0)h+=`<div class="big">${p[0]}</div><button class="btn bl sm" onclick="say(Q[qi].p[0])">🔊 Ouvir</button>`+ops(2);
+ if(t==1)h+=`<div class="big">${p[2]}</div>`+ops(0);
+ if(t==2)h+=`<button class="btn bl big2" onclick="say(Q[qi].p[0])">🔊 Ouvir</button><div class="hint">Toca para ouvir outra vez</div>`+ops(0);
+ if(t==3){W=sh(p[0].split(" ").map((w,i)=>({w,i})));B=[];h+=`<div class="big">${p[2]}</div><button class="btn bl sm" onclick="say(Q[qi].p[0])">🔊 Ouvir</button><div id="ans" class="ans"></div><div id="bank" class="bank"></div><button class="btn gr" id="chk" onclick="chk()">Verificar</button>`}
+ app.innerHTML=h+"</div>";
+ if(t==2)setTimeout(()=>say(p[0]),400);
+ if(t==3)draw();
+}
+function draw(){
+ const f=(a,w)=>a.map((o,k)=>`<button class="chip" onclick="mv(${k},${w})">${o.w}</button>`).join("");
+ $("#ans").innerHTML=f(B,1);$("#bank").innerHTML=f(W,0);$("#chk").disabled=!B.length;
+}
+function mv(k,a){if(a)W.push(B.splice(k,1)[0]);else B.push(W.splice(k,1)[0]);draw()}
+function chk(){fb(B.map(o=>o.w).join(" ")==Q[qi].p[0])}
+function pick(b){
+ const ok=b.dataset.c=="1";
+ b.classList.add(ok?"ok":"no");
+ if(ok&&Q[qi].t==2)S.listen++;
+ fb(ok);
+}
+function fb(ok){
+ const p=Q[qi].p;
+ if(ok){S.xp+=10;xpg+=10}else{S.lives--;err++}
+ save();bar();
+ document.querySelectorAll(".opt,.chip").forEach(o=>{o.disabled=true;if(o.dataset.c=="1")o.classList.add("ok")});
+ const c=$("#chk");if(c)c.disabled=true;
+ const d=document.createElement("div");
+ d.className="fb "+(ok?"gd":"bd");
+ d.innerHTML=`<b>${ok?"✅ Boa! +10 XP":"❌ Quase, mano!"}</b>${ok?"":"<div>Resposta certa:</div>"}<div><b>${p[0]}</b></div><div class="pr">🗣️ ${p[1]}</div><div>${p[2]}</div><button class="btn ${ok?"gr":"rd"}" onclick="qi++;q()">Continuar</button>`;
+ document.body.appendChild(d);
+ if(Q[qi].t!=2)say(p[0]);
+}
+function end(win){
+ clr();bar();
+ if(!win){
+  S.lives=3;save();bar();
+  app.innerHTML=`<div class="card c"><div class="trophy">💔</div><h2>Ficaste sem vidas!</h2><p>Não faz mal, kota. Errar faz parte de aprender. Tenta outra vez!</p><button class="btn bl" onclick="start(idx)">🔁 Tentar outra vez</button><button class="btn gy" onclick="home()">Voltar ao mapa</button></div>`;
+  return;
+ }
+ const stars=err==0?3:err==1?2:1;
+ let bonus=err==0?20:stars*5,extra="";
+ if(idx=="d"){
+  if(S.daily!=today()){bonus+=50;S.daily=today();extra="<p>💜 Bónus do Desafio do Dia: +50 XP incluído!</p>"}
+  S.dailyN++;
+ }else S.prog[idx]=Math.max(S.prog[idx],stars);
+ if(err==0)S.perfect++;
+ const t=today();
+ if(S.last!=t){S.streak=(S.last&&days()==1)?S.streak+1:1;S.last=t}
+ S.xp+=bonus;S.lives=3;save();bar();
+ const msgs=["Tás a falar inglês como um verdadeiro luandense!","Isso é que é, mano! Orgulho de ti!","Ya! Já ninguém te segura!"];
+ app.innerHTML=`<div class="card c"><div class="trophy">🏆</div><h2>Lição completa!</h2><div class="st">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><p><b>+${xpg} XP</b> pelas respostas<br><b>+${bonus} XP</b> de bónus 🎁</p>${extra}<p>🦜 ${msgs[Math.random()*3|0]}</p><button class="btn gr" onclick="home()">Voltar ao mapa</button></div>`;
+}
+function ach(){
+ clr();nav(2);bar();window.scrollTo(0,0);
+ app.innerHTML=`<h1>🏅 Conquistas</h1><div class="card"><div class="grid">`+A.map(a=>{const u=a[3](S);return `<div class="med ${u?"":"lk"}"><div class="mi">${u?a[0]:"🔒"}</div><b>${a[1]}</b><small>${a[2]}</small></div>`}).join("")+`</div></div>`;
+}
+home();
+</script>
+</body>
+</html>
